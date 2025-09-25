@@ -1,0 +1,914 @@
+<!--'Copyright (c) 2025 Власенко Олексій Віталійович'-->
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> <!--Иконки от googlefonts-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+
+    <title>Генератор персонажей D&D 5e | Конструктор героев для новичков</title>
+    
+  </head>
+  <body>
+        <script src="js/progress-bar.js" defer></script>
+    <header>
+        <a href="#" class="logo">Генератор</a>
+        
+    </header>
+
+        <nav class="progress-nav-menu">
+        <div class="progress-nav-line-container">
+            <div class="progress-nav-line" id="progress-nav-line"></div>
+        </div>
+        <ul class="progress-nav-list">
+            <li class="progress-nav-item"><a href="#race-display-section" class="progress-nav-link">Раса</a></li>
+            <li class="progress-nav-item"><a href="#class-selection-section" class="progress-nav-link">Класс</a></li>
+            <li class="progress-nav-item"><a href="#features-section" class="progress-nav-link">Особенности</a></li>
+            <li class="progress-nav-item"><a href="#characteristics-skills-abilities" class="progress-nav-link">Характеристики</a></li>
+            <li class="progress-nav-item"><a href="#roleplay-section" class="progress-nav-link">Персонаж</a></li>
+            <li class="progress-nav-item"><a href="#proficiencies-section" class="progress-nav-link">Владения</a></li>
+            <li class="progress-nav-item"><a href="#equipment-section" class="progress-nav-link">Снаряжение</a></li>
+        </ul>
+    </nav>
+
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Напиши свою историю</h1>
+            <h2>Твой герой ждёт. Ты готов?</h2>
+            <p>Отправляйся в мир приключений. Создай своего персонажа и стань легендой.</p>
+            <a id="start-adventure-button" class="next-button" href="#race-display-section">Присоедениться к приключению</a>
+        </div>
+    </section>
+    
+    <div class="main-container"> <!-- Позволяет разделить то что будет в ограниченной ширине в CSS. max-widht:1200px. Спустя 9 дней с момента создания он обрёл неождианное назначение! Скрытие/показ основной страницы и готового персонажа))-->
+        <main>
+            <form class="main-parameters-creation">
+                
+                <div class="character-creation__name-section input-base">
+                    <label for="name-input" class="creation-label">
+                        Имя
+                    </label>
+                    <input type="text" id="name-input" name="character-name" class="creation-input" placeholder="Введите имя вашего героя">
+                </div>
+
+
+            <script src="js/race.js" type="module"></script>
+
+                <div class="character-creation__race-subrace input-base">
+                    <label for="race-select" class="creation-label">Раса <span class="material-symbols-outlined help-icon" data-tooltip="Раса определяет вашу внешность, культуру и врождённые способности, включая бонусы к основным характеристикам.">help</span></label>
+                    <select id="race-select" name="character-race" class="creation-dropdown">
+                        <option value="" disabled selected>Выберите расу...</option>
+                    </select>
+                </div>
+
+                <template id="race-template">
+                    <optgroup>
+                        <option value=""></option>
+                    </optgroup>
+                </template>
+
+
+                
+            </form>
+
+            <script type="module" src="js/race-display.js"></script>
+            <section id="race-display-section" class="race-detail-section is-hidden">
+                <h2>Подробности расы <span class="material-symbols-outlined help-icon" data-tooltip="Здесь будут отрображаться бонусы расы, особенности">help</span></h2>
+
+                <div class="race-display__info--wrapper">
+                    <h4 data-tooltip="Название расы"></h4>
+                    <p data-tooltip="Описание расы"></p>
+
+                    <ul class="race-display__info--traits-list" id="traits-list">
+
+                    </ul>                   
+
+                </div>
+
+                <div class="race-display__bonus-selection is-hidden" id="race-bonuses-select">
+                    <h4 class="race-display__bonus-selection--title">Выбор бонуса расы <span class="material-symbols-outlined help-icon" data-tooltip="У вашей расы есть бонусы, которые выбираете вы.">help</span></h4>
+                    <div class="race-display__bonus-selection--bonuses-container">
+                        <p class="race-display__bonus-selection--counter" id="bonus-counter"></p>
+                        <div class="race-display__checbox--wrapper">
+                            <label for="strength-bonus">Сила</label>
+                            <input type="checkbox" data-ability-type="strength" class="race-display__checbox">
+                        </div>
+
+                        <div class="race-display__checbox--wrapper">
+                            <label for="dexterity-bonus">Ловкость</label>
+                            <input type="checkbox" data-ability-type="dexterity" class="race-display__checbox">
+                        </div>
+
+                        <div class="race-display__checbox--wrapper">
+                            <label for="constitution-bonus">Телосложение</label>
+                            <input type="checkbox" data-ability-type="constitution" class="race-display__checbox">
+                        </div>
+
+                        <div class="race-display__checbox--wrapper">
+                            <label for="intelligence-bonus">Интеллект</label>
+                            <input type="checkbox" data-ability-type="intelligence" class="race-display__checbox">
+                        </div>
+
+
+                        <div class="race-display__checbox--wrapper">
+                            <label for="wisdom-bonus">Мудрость</label>
+                            <input type="checkbox" data-ability-type="wisdom" class="race-display__checbox">
+                        </div>
+
+                        <div class="race-display__checbox--wrapper">
+                            <label for="charisma-bonus">Харизма</label>
+                            <input type="checkbox" data-ability-type="charisma" class="race-display__checbox">
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+
+
+                <script src="js/classes.js" type="module"></script>
+                <section id="class-selection-section" class="class-selection-section">
+                    <h4>Выберите класс <span class="material-symbols-outlined help-icon" data-tooltip="Выбор класса влияет на ваши умения, бонусы к характеристикам и специальные способности.">help</span></h4>
+                    <div class="character-creation__class-section input-base">
+                        <label for="class-select" class="creation-label">Класс</label>
+                        <select id="class-select" name="character-class" class="creation-dropdown">
+                            <option value="" disabled selected>Выберите класс...</option> 
+                        </select>
+
+                        <label for="level-input" class="creation-label">
+                            Уровень
+                        </label>
+                        <input type="number" id="level-input" name="character-level" class="creation-input" value="1" min="1" max="20">
+
+                    </div>
+
+                    <script src="js/class-display.js" type="module"></script> 
+                    <div id="class-details-container" class="class-details-container is-hidden">
+                        <h4 class="class-details-name"></h4>
+                        <p class="class-details__description"></p>
+                        <div class="class-details__hit-dice--wrapper">
+                            <h4 class="class-details__hit-dice--title">Кость хитов</h4>
+                            <div class="hit-dice-icon-wrapper">
+                                <img src="images/heart.svg" class="hit-dice-heart">
+                                <h5 id="hit-dice" class="hit-dice"></h5>
+                            </div>
+                            <div class="hit-dice-info-wrapper">
+                                <p id="hp-at-first-level"><b>На 1-м уровне:</b> <span id="hp-1st-value"></span></p>
+                                <p id="hp-at-higher-levels"><b>На следующих уровнях:</b> <span id="hp-higher-value"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                    </section>
+
+                    <section id="features-section" class="features-section">
+
+                        <div class="features-section-container">
+                            <div class="features__title--wrapper">
+                                <h2>Особенности класса <span class="material-symbols-outlined help-icon" data-tooltip="Здесь будут отображаться особенности, которые ваш персонаж получает на каждом уровне.">help</span></h2>
+                                <button class="show-button" id="show-features-button"><span class="material-icons">
+                                    arrow_drop_down
+                                </span></button>
+
+                            </div>
+                            <div id="features-list-container" class="features-list-container"></div>
+                         </div>
+                    </section>
+
+                <template id="level-features-template">
+                    <div>
+                        <h3 class="level-title"></h3>
+                        <ul class="features-list"></ul>
+                    </div>
+                </template>
+
+                <template id="feature-item-template">
+                    <li class="feature-item">
+                        <h5 class="feature-title"></h5>
+                        <p class="feature-description"></p>
+                    </li>
+                </template>
+
+            <script src="js/main-parameters-creation.js" defer></script>
+
+            <!--Характеристики, Навыки и умения -- Сила, Телосложение, Ловкость, Интеллект, Мудрость и Харизма-->
+
+            <section class="characteristics-skills-abilities" > 
+                <h2>Основные характеристики <span class="material-symbols-outlined help-icon" data-tooltip="Определяют основные характеристики вашего персонажа, включая физические и умственные способности. Они влияют на все аспекты игры, включая атаки, спасброски и проверку навыков.">help</span></h2>
+                <div class="ability-card ability-card--strength" data-ability-type="strength">
+                    <h3 class="ability-card__title">Сила</h3>
+                    
+                    <div class="ability-card__score-container">
+                        <button class="ability-card__score-button button">-</button>
+                        <h4 class="ability-card__score-score">8</h4>
+                        <button class="ability-card__score-button button">+</button>
+                    </div>
+                  
+                    <p class="ability-card__modifier">-1</p>
+
+                    <div class="ability-card__skills-list ">
+                        <div class="skill-points-counter is-hidden">
+                           
+                        </div>
+                        <ul class="ability-card__skills-list-container">
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="ability-card ability-card--dexterity" data-ability-type="dexterity">
+                    <h3 class="ability-card__title ability-card--dexterity">Ловкость</h3>
+                    
+                    <div class="ability-card__score-container">
+                        <button class="ability-card__score-button button">-</button>
+                        <h4 class="ability-card__score-score">8</h4>
+                        <button class="ability-card__score-button button">+</button>
+                    </div>
+                    
+                    <p class="ability-card__modifier">-1</p>
+
+                    <div class="ability-card__skills-list ">
+                        <div class="skill-points-counter is-hidden">
+                           
+                        </div>
+                        <ul class="ability-card__skills-list-container"></ul>
+                    </div>
+                </div>
+
+                <div class="ability-card ability-card--constitution" data-ability-type="constitution">
+                    <h3 class="ability-card__title ability-card--constitution">Телосложение</h3>
+                    
+                    <div class="ability-card__score-container">
+                        <button class="ability-card__score-button button">-</button>
+                        <h4 class="ability-card__score-score">8</h4>
+                        <button class="ability-card__score-button button">+</button>
+                    </div>
+                    
+                    <p class="ability-card__modifier">-1</p>
+
+                    <div class="ability-card__skills-list ">
+                        <div class="skill-points-counter is-hidden">
+                           
+                        </div>
+                        <ul class="ability-card__skills-list-container"></ul>
+                    </div>
+                </div>
+
+                <div class="ability-card ability-card--intelligence" data-ability-type="intelligence">
+                    <h3 class="ability-card__title ability-card--intelligence">Интеллект</h3>
+                    
+                    <div class="ability-card__score-container">
+                        <button class="ability-card__score-button button">-</button>
+                        <h4 class="ability-card__score-score">8</h4>
+                        <button class="ability-card__score-button button">+</button>
+                    </div>
+                    
+                    <p class="ability-card__modifier">-1</p>
+
+                    <div class="ability-card__skills-list ">
+                        <div class="skill-points-counter is-hidden">
+                           
+                        </div>
+                        <ul class="ability-card__skills-list-container"></ul>
+                    </div>
+                </div>
+
+                <div class="ability-card ability-card--wisdom" data-ability-type="wisdom">
+                    <h3 class="ability-card__title ability-card--wisdom ">Мудрость</h3>
+                    
+                    <div class="ability-card__score-container">
+                        <button class="ability-card__score-button button">-</button>
+                        <h4 class="ability-card__score-score">8</h4>
+                        <button class="ability-card__score-button button">+</button>
+                    </div>
+                    
+                    <p class="ability-card__modifier">-1</p>
+
+                    <div class="ability-card__skills-list ">
+                        <div class="skill-points-counter is-hidden">
+                           
+                        </div>
+                        <ul class="ability-card__skills-list-container"></ul>
+                    </div>
+                </div>
+
+                <div class="ability-card ability-card--charisma" data-ability-type="charisma">
+                    <h3 class="ability-card__title ability-card--charisma">Харизма</h3>
+                    
+                    <div class="ability-card__score-container">
+                        <button class="ability-card__score-button button">-</button>
+                        <h4 class="ability-card__score-score">8</h4>
+                        <button class="ability-card__score-button button">+</button>
+                    </div>
+                    
+                    <p class="ability-card__modifier">-1</p>
+
+                    <div class="ability-card__skills-list ">
+                        <div class="skill-points-counter is-hidden">
+                           
+                        </div>
+                        <ul class="ability-card__skills-list-container"></ul>
+                    </div>
+                </div>
+                
+            </section>
+
+            <form class="roleplay-section" id="roleplay-section">
+                <h2>Ролевые элементы</h2>
+
+                <script src="js/background.js" type="module"></script>
+                <div class="roleplay-section__background"> <!--Div сугубо по причине того, что стили так устроенны. ПО сематике тут section подошла бы...-->
+                    <h3>Предыстория</h3>
+                    <div class="input-base">
+                        <label for="background-select">Выберите готовую предысторию:</label>
+                        <select id="background-select" class="roleplay-section__input">
+                            <option value="" disabled selected>-- Выберите предысторию --</option>
+                            <option value="acolyte">Послушник</option>
+                            <option value="charlatan">Шарлатан</option>
+                            <option value="criminal">Преступник</option>
+                            <option value="custom">Своя предыстория...</option>
+                        </select>
+                    </div>
+                    
+                    <div id="custom-background-options" class="is-hidden">
+                        <h4>Настройте свою предысторию:</h4>
+
+                        <div class="input-base">
+                            <label for="background-story">Название</label> 
+                            <textarea id="background-name" class="roleplay-section__input" placeholder="Напишите историю вашего персонажа..."></textarea>
+                        </div>
+
+                        <div class="input-base">
+                            <label for="custom-skill-1">Навык 1:</label>
+                            <select id="custom-skill-1" class="roleplay-section__input">
+                                <option value="" disabled selected>-- Выберите навык --</option>
+                            </select>
+                        </div>
+                        <div class="input-base">
+                            <label for="custom-skill-2">Навык 2:</label>
+                            <select id="custom-skill-2" class="roleplay-section__input">
+                                <option value="" disabled selected>-- Выберите навык --</option>
+                            </select>
+                        </div>
+                        <div class="input-base">
+                            <label for="custom-tool">Владение инструментами/языками:</label>
+                            <select id="custom-tool" class="roleplay-section__input">
+                                <option value="" disabled selected>-- Выберите владение --</option>
+                            </select>
+                        </div>
+                        <div class="input-base">
+                            <label for="background-story">Сюжетная часть:</label>
+                            <textarea id="background-story" class="roleplay-section__input" placeholder="Напишите историю вашего персонажа..."></textarea>
+                        </div>
+                        <button class="next-button" id="custom-background-save" type="button">Сохранить</button> <span class="material-symbols-outlined help-icon" data-tooltip="После нажатия сохранит и добавит вашу предысторию в список предысторий. Откуда её можно будет выбрать.">help</span>
+                    </div>
+                    
+
+                    <script src="js/background-display.js" defer></script>
+                    <div id="background-details-container" class="class-details-container is-hidden">
+                        <h4 class="background-details__name"></h4>
+                        <p class="background-details__description"></p>
+                        <div class="background-details__proficiencies--wrapper">
+                            <h4 class="background-details__proficiencies--title">Владения</h4>
+                            <p class="background-details__proficiencies"></p>
+                        </div>
+                        <div class="background-details__skills--wrapper">
+                            <h4 class="background-details__skills--title">Навыки</h4>
+                            <p class="background-details__skills"></p>
+                        </div>
+                        <div class="background-details__equipment--wrapper">
+                            <h4 class="background-details__equipment--title">Снаряжение</h4>
+                            <p class="background-details__equipment"></p>
+                        </div>
+                        <div class="background-details__feature--wrapper">
+                            <h4 class="background-details__feature--title">Умение</h4>
+                            <p class="background-details__feature"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <script type="module" src="js/alignment.js"></script>
+                <div class="roleplay-section__alignment">
+                    <h3>Мировоззрение<span class="material-symbols-outlined help-icon" data-tooltip="Определяет мировоззрение персонажа. Его взгляд на мир. К примеру: Хаотично-нейтральный, Законно-нейтральныйю.">help</span></h3>
+                    
+                    <div id="alignment-start-options" class="section-alignment__start">
+                        <div class="alignment_button-wrapper">
+                            <div>
+                                <button type="button" id="start-quiz-btn" class="next-button"> <span class="material-symbols-outlined">quiz</span>Пройти тест</button> <span class="material-symbols-outlined help-icon" data-tooltip="Пройдите тест из нескольких вопросов, что-бы определить мировоззрение персонажа.">help</span>
+                            </div>
+                            <div>
+                                <button type="button" id="manual-select-btn" class="change-button next-button"> <span class="material-symbols-outlined">checklist</span>Выбрать вручную</button> <span class="material-symbols-outlined help-icon" data-tooltip="Если вам знакома система D&D, и вы уверенны, можно выбрать самому.">help</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <span class="material-symbols-outlined icon-large">explore</span>
+                            <p class="card-text">Определите свой взгляд на мир.<br>Найдите свой путь. Сделайте первый шаг.</p>
+                        </div>
+                            
+                    </div>
+                    
+
+                    <div id="alignment-quiz" class="alignment-quiz is-hidden">
+                        <p class="quiz-question-text"></p>
+                        <div class="quiz-answers-wrapper">
+                            </div>
+                    </div>
+                    
+                    <div id="alignment-result" class="is-hidden">
+                        <p>На основе ваших ответов, ваше мировоззрение: <strong id="alignment-result-text"></strong></p>
+                        <p class="alignment-result-description"></p>
+                        <button type="button" id="alignment-confirm-btn" class="next-button">Принять</button>
+                        <button type="button" id="alignment-change-from-result-btn" class="change-button next-button">Изменить</button> <span class="material-symbols-outlined help-icon" data-tooltip="Не нравиться результат? Всё ещё можно выбрать вручную.">help</span>
+                    </div>
+
+                    <div id="alignment-manual-select" class="is-hidden">
+                        <div class="input-base alignment-grid">
+                            <div class="alignment-cell" data-tooltip="Ты всегда следуешь правилам и помогаешь другим.">
+                                <input type="radio" id="alignment-lg" name="alignment" value="LG">
+                                <label for="alignment-lg" class="alignment-label">Законно-добрый</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты помогаешь другим, но не обязательно следуешь строгим правилам.">
+                                <input type="radio" id="alignment-ng" name="alignment" value="NG">
+                                <label for="alignment-ng" class="alignment-label">Нейтрально-добрый</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты помогаешь другим, но ставишь свободу и независимость выше всего.">
+                                <input type="radio" id="alignment-cg" name="alignment" value="CG">
+                                <label for="alignment-cg" class="alignment-label">Хаотично-добрый</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты веришь в порядок, традиции и соблюдение законов.">
+                                <input type="radio" id="alignment-ln" name="alignment" value="LN">
+                                <label for="alignment-ln" class="alignment-label">Законно-нейтральный</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты придерживаешься баланса между добром и злом, законом и хаосом.">
+                                <input type="radio" id="alignment-tn" name="alignment" value="TN">
+                                <label for="alignment-tn" class="alignment-label">Истинно-нейтральный</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты ценишь свою свободу и действуешь импульсивно, не следуя ни закону, ни порядку.">
+                                <input type="radio" id="alignment-cn" name="alignment" value="CN">
+                                <label for="alignment-cn" class="alignment-label">Хаотично-нейтральный</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты следуешь правилам, но используешь их в своих корыстных целях.">
+                                <input type="radio" id="alignment-le" name="alignment" value="LE">
+                                <label for="alignment-le" class="alignment-label">Законно-злой</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты делаешь то, что тебе выгодно, не заботясь о последствиях для других.">
+                                <input type="radio" id="alignment-ne" name="alignment" value="NE">
+                                <label for="alignment-ne" class="alignment-label">Нейтрально-злой</label>
+                            </div>
+                            <div class="alignment-cell" data-tooltip="Ты действуешь, исходя из своих желаний, принося хаос и разрушение.">
+                                <input type="radio" id="alignment-ce" name="alignment" value="CE">
+                                <label for="alignment-ce" class="alignment-label">Хаотично-злой</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script type="module" src="js/section__appearance-traits.js"></script>
+
+                <div class="roleplay-section__carousel">
+                    <div class="roleplay-section__slide" data-slide-id="0">
+                        <div class="tutorial-slide">
+                            <h2>Твоя легенда начинается здесь.</h2> 
+                            <p>Давай разберёмся, как это работает:</p>
+                            <ul>
+                                <li><strong>Создай своего героя:</strong> Слайды помогут тебе раскрыть характер, идеалы и историю твоего персонажа.</li>
+                                <li><strong>Ищи вдохновение:</strong> Если застрял, жми на кнопку <b>"А если..."</b>, чтобы получить неожиданную идею и найти новые детали для своей истории.</li>
+                                <li><strong>Управляй сюжетом: </strong> Кнопки "Далее" и "Назад" позволяют тебе свободно перемещаться по страницам своей легенды.</li>
+                            </ul>
+                        </div>
+                    </div>    
+                    <div class="roleplay-section__slide" data-slide-id="1" data-field="personality-traits">
+                        <div class="roleplay-section__header-slide">
+                            <h3>Твоя суть.</h3>
+                            <span class="material-symbols-outlined help-icon" data-tooltip="Это твоя визитная карточка в мире. То, как тебя видят другие и как ты проявляешь себя (Personality Traits). Будь честен с собой.">help</span>
+                        </div>
+                        <textarea rows="4" class="roleplay-section__input" placeholder="Какие три слова лучше всего тебя описывают?"></textarea>
+                        <div class="generate-idea-wrapper">
+                            <button type="button" class="generate-idea-btn next-button">А если...</button>
+                            <div class="idea-output is-hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="roleplay-section__slide" data-slide-id="2" data-field="ideals">
+                        <div class="roleplay-section__header-slide">
+                            <h3>Твой нерушимый кодекс.</h3>
+                            <span class="material-symbols-outlined help-icon" data-tooltip="Это твоя внутренняя мораль и твой компас в этом мире (Ideals). Во что ты веришь? Что никогда не предашь?">help</span>
+                        </div>
+                        <textarea rows="4" class="roleplay-section__input" placeholder="Напиши, что для тебя важнее всего..."></textarea>
+                        <div class="generate-idea-wrapper">
+                            <button type="button" class="generate-idea-btn next-button">А если...</button>
+                            <div class="idea-output is-hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="roleplay-section__slide" data-slide-id="3" data-field="bonds">
+                        <div class="roleplay-section__header-slide">
+                            <h3>Твои якоря.</h3>
+                            <span class="material-symbols-outlined help-icon" data-tooltip="Это то, что держит тебя в этом мире (Bonds). Это могут быть люди, места или даже предметы, которые для тебя дороже всего.">help</span>
+                        </div>
+                        <textarea rows="4" class="roleplay-section__input" placeholder="Опиши три вещи, которые для тебя важны..."></textarea>
+                        <div class="generate-idea-wrapper">
+                            <button type="button" class="generate-idea-btn next-button">А если...</button>
+                            <div class="idea-output is-hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="roleplay-section__slide" data-slide-id="4" data-field="flaws">
+                        <div class="roleplay-section__header-slide">
+                            <h3>Твоя ахиллесова пята.</h3>
+                            <span class="material-symbols-outlined help-icon" data-tooltip="Это твои слабости и уязвимости (Flaws). То, что делает тебя интереснее и из-за чего ты можешь попасть в неприятности.">help</span>
+                            </span>
+                        </div>
+                        <textarea rows="4" class="roleplay-section__input" placeholder="Из-за какой своей черты ты постоянно попадаешь в беду?"></textarea>
+                        <div class="generate-idea-wrapper">
+                            <button type="button" class="generate-idea-btn next-button">А если...</button>
+                            <div class="idea-output is-hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="roleplay-section__slide" data-slide-id="5" data-field="appearance">
+                        <div class="roleplay-section__header-slide">
+                            <h3>Твоё отражение.</h3>
+                            <span class="material-symbols-outlined help-icon" data-tooltip="Опиши себя так, чтобы читатель мог представить тебя (Appearance). Необязательно всё в деталях, достаточно одной яркой черты.">help</span>
+                        </div>
+                        <textarea id="appearance" rows="4" class="roleplay-section__input" placeholder="Опиши самую запоминающуюся деталь своей внешности..."></textarea>
+                        <div class="generate-idea-wrapper">
+                            <button type="button" class="generate-idea-btn next-button">А если...</button>
+                            <div class="idea-output is-hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="roleplay-section__slide" data-slide-id="6" data-field="biography">
+                        <div class="roleplay-section__header-slide">
+                            <h3>Напиши свою легенду.</h3>
+                            <span class="material-symbols-outlined help-icon" data-tooltip="Это твоя история до начала приключений (Biography). Она может быть трагичной или героической, но именно она сделала тебя тем, кто ты есть.">help</span>
+                        </div>
+                        <textarea id="biography" rows="6" class="roleplay-section__input" placeholder="Напиши, что привело тебя на этот путь..."></textarea>
+                        <div class="generate-idea-wrapper">
+                            <button type="button" class="generate-idea-btn next-button">А если...</button>
+                            <div class="idea-output is-hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button type="button" class="nav-btn prev-btn is-hidden">Назад</button>
+                    <button type="button" class="nav-btn next-btn">Далее</button>
+                </div>
+
+            </form>
+            
+            <script src="js/proficiencies-section.js"></script>
+            <section class="proficiencies-section is-hidden"> <!--Список владений. Опять-же головная боль от js. Эта секция целиком и полностью про сумарные владения. Она завязанна на всех предыдущих.-->
+                <h3>Владения</h3>
+                <div class="proficiencies-container">
+                    <div class="class-proficiencies">
+                        <h4>Владения от класса</h4>
+                        <ul class="proficiencies-list-container">
+                        </ul>
+
+                    </div>
+                    <div class="background-proficiencies">
+                        <h4>Владения от предыстории</h4>
+                        <ul class="proficiencies-list-container">
+                        </ul>
+
+                    </div>
+                </div>
+            </section>
+            
+            <!--<section class="spells-section">
+
+            </section> -->
+            <script src="js/equipment-section.js" defer></script>
+
+            <section class="equipment-section">
+                <h3>Снаряжение</h3>
+                <div class="equipment-selection-container input-base" id="equipment-selection-container">
+                    <label for="equipment-select" class="equipment-label">Выберите снаряжение</label>
+                    <select id="equipment-select" class="creation-dropdown">
+                        <option value="" disabled selected>-- Выберите предмет --</option>
+                        <template id="option-template">
+                            <option value="">Длинный меч</option>
+                        </template>
+                    </select>
+                    
+                    <button class="equipment-add-button next-button" id="equipment-add-button">Добавить!</button>
+                </div>
+
+                <div class="equipment-list-container">
+                    <h4>Ваше снаряжение</h4>
+                    <ul class="selected-equipment-list">
+                        <template id="equipment-template">
+                            <li class="selected-equipment-item">
+                                <div class="equipment-item-details">
+                                    <h5 class="equipment-item__name"></h5>
+                                    <ul class="equipment-stats-list">
+                                        </ul>
+                                </div>
+                                <button class="equipment-delete-button" type="button">
+                                    <span class="material-icons">close</span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </section>
+
+            <script type="module" src="js/armor-class.js" defer></script>
+            <section class="armor-class-section">
+                <h3>Класс брони (КБ)</h3>
+                <div class="armor-class-display">
+                    <div class="ac-shield-container">
+                        <img src="images/shield.svg" alt="Иконка щита для КБ" class="ac-shield-icon">
+                        <span class="ac-value" id="ac-value">10</span>
+                    </div>
+                    <p class="ac-info">
+                        Ваш базовый КБ рассчитывается как <B>10 + модификатор Ловкости</B>.
+                        <br>
+                        Эта формула может меняться, если вы носите доспехи.
+                    </p>
+                </div>
+                <div class="equipped-armor-container is-hidden">
+                    <h4>Экипированные доспехи</h4>
+                    <ul id="equipped-armor-list">
+                        </ul>
+                </div>
+            </section>
+
+            <section class="armor-selection-section">
+                <h3>Выбор доспехов</h3>
+                <div class="armor-selection-container input-base">
+                    <select id="armor-select" class="dropdown-select">
+                        <option value="">Выберите доспех...</option>
+                    </select>
+                    <button id="add-armor-button" class="btn primary-btn next-button" type="button">Экипировать</button>
+                </div>
+            </section>
+            <script type="module" src="js/export-data.js" defer></script>
+            <button type="button" id="final" class="next-button">Собрать персонажа!</button>
+        </main>
+
+        
+    </div> 
+
+
+    
+<section class="character-sheet">
+        <!-- Header -->
+        <section class="header-list">
+        <div class="header-list__name--wrapper info-base">
+            <h2>Имя персонажа</h2>
+            <h3 id="character-name"></h3>
+        </div>
+
+        <div class="header-list__info--wrapper">
+            <div class="header-list__info--class-level info-base">
+            <p id="class-level">Воин, 1 уровень</p> 
+            <h2>Класс и уровень</h2>
+            </div>
+
+            <div class="header-list__info--background info-base">
+            <p id="background-name-sheet">Солдат</p>
+            <h2>Предыстория</h2>
+            </div>
+
+            <div class="header-list__info--player-name info-base">
+            <input type="text" id="player-name">
+            <label for="player-name">Имя игрока</label>
+            </div>
+
+            <div class="header-list__info--race info-base">
+            <p id="race-name">Тифлинг</p>
+            <h2>Раса</h2>
+            </div>
+
+            <div class="header-list__info--aligment info-base">
+            <p id="alignment">Хаотично-добрый</p>
+            <h2>Мировоззрение</h2>
+            </div>
+
+            <div class="header-list__info--experience-points info-base">
+            <input type="number" id="experience">
+            <label for="experience">Очки опыта</label>
+            </div>
+        </div>
+        </section>
+
+        <!-- Main list wrapper -->
+        <div class="list-wrapper">
+
+        <!-- Left column -->
+        <section class="left-column">
+            <div class="abilities">
+            <div class="ability"><h3>Сила</h3><h2 class="ability--score">8</h2><p class="modifier">-1</p></div>
+            <div class="ability"><h3>Ловкость</h3><h2 class="ability--score">8</h2><p class="modifier">-1</p></div>
+            <div class="ability"><h3>Телосложение</h3><h2 class="ability--score">8</h2><p class="modifier">-1</p></div>
+            <div class="ability"><h3>Интеллект</h3><h2 class="ability--score">8</h2><p class="modifier">-1</p></div>
+            <div class="ability"><h3>Мудрость</h3><h2 class="ability--score">8</h2><p class="modifier">-1</p></div>
+            <div class="ability"><h3>Харизма</h3><h2 class="ability--score">8</h2><p class="modifier">-1</p></div>
+            </div>
+
+            <div class="inspiration">
+            <input type="number" id="inspiration">
+            <label for="inspiration">Вдохновление</label>
+            </div>
+
+            <div class="proficiency-bonus">
+            <input type="number" id="proficiency-bonus">
+            <label for="proficiency-bonus">Бонус мастерства</label>
+            </div>
+
+            <ul class="saving-throws">
+    <li class="saving-throw"><span data-skill-id="saving-throw-strength"></span>Спасбросок Силы</li>
+            <li class="saving-throw"><span data-skill-id="saving-throw-dexterity"></span>Спасбросок Ловкости</li>
+            <li class="saving-throw"><span data-skill-id="saving-throw-constitution"></span>Спасбросок Телосложения</li>
+            <li class="saving-throw"><span data-skill-id="saving-throw-intelligence"></span>Спасбросок Интеллекта</li>
+            <li class="saving-throw"><span data-skill-id="saving-throw-wisdom"></span>Спасбросок Мудрости</li>
+            <li class="saving-throw"><span data-skill-id="saving-throw-charisma"></span>Спасбросок Харизмы</li>
+            </ul>
+
+            <ul class="characteristics">
+            <li class="characteristic"><span data-skill-id="acrobatics"></span>Акробатика</li>
+            <li class="characteristic"><span data-skill-id="animal-handling"></span>Уход за животными</li>
+            <li class="characteristic"><span data-skill-id="arcana"></span>Магия</li>
+            <li class="characteristic"><span data-skill-id="athletics"></span>Атлетика</li>
+            <li class="characteristic"><span data-skill-id="deception"></span>Обман</li>
+            <li class="characteristic"><span data-skill-id="history"></span>История</li>
+            <li class="characteristic"><span data-skill-id="insight"></span>Проницательность</li>
+            <li class="characteristic"><span data-skill-id="intimidation"></span>Запугивание</li>
+            <li class="characteristic"><span data-skill-id="investigation"></span>Расследование</li>
+            <li class="characteristic"><span data-skill-id="medicine"></span>Медицина</li>
+            <li class="characteristic"><span data-skill-id="nature"></span>Природа</li>
+            <li class="characteristic"><span data-skill-id="perception"></span>Восприятие</li>
+            <li class="characteristic"><span data-skill-id="performance"></span>Выступление</li>
+            <li class="characteristic"><span data-skill-id="persuasion"></span>Убеждение</li>
+            <li class="characteristic"><span data-skill-id="religion"></span>Религия</li>
+            <li class="characteristic"><span data-skill-id="sleight-of-hand"></span>Ловкость рук</li>
+            <li class="characteristic"><span data-skill-id="stealth"></span>Скрытность</li>
+            <li class="characteristic"><span data-skill-id="survival"></span>Выживание</li>
+            </ul>
+
+            <div class="passive-wisdom">
+            <p>3</p>
+            <h3>Пассивная внимательность</h3>
+            </div>
+
+            <div class="profienciencies-languages">
+            <textarea rows="5" cols="40" placeholder="Владения" id="profienciencies-languages"></textarea>
+            <label for="profienciencies-languages">Владения и языки</label>
+            </div>
+        </section>
+
+        <!-- Middle column -->
+        <section class="middle-column">
+            <div class="speed-initative-AC--wrapper">
+            <div class="AC">
+                <img src="images/shield.svg" alt="Иконка щита для КБ" class="ac-shield-icon">
+                <span class="ac-value" id="AC">10</span>
+            </div>
+
+            <div class="initiative info-base">
+                <input type="number" id="initiative-value">
+                <label for="initiative-value">Инц.</label>
+            </div>
+
+            <div class="speed info-base">
+                <input type="number" id="speed-value">
+                <label for="speed-value">Скор.</label>
+            </div>
+            </div>
+
+            <div class="HP">
+            <div class="hits">
+                <h3>Максимальные хиты: <span class="max-hp" id="max-hp-value">15</span></h3>
+                <div class="curret-hp info-base">
+                    <input type="number" id="curret-hp">
+                    <label for="curret-hp">Текущии хиты</label>
+                </div>
+                </div>
+                <div class="temporary-hp info-base">
+                    <input type="number" id="temporary-hp">
+                    <label for="temporary-hp">Временные хиты</label>
+                </div>
+                </div>
+
+                <div class="hit-dice-icon-wrapper icon">
+                <img src="images/heart.svg" class="hit-dice-heart">
+                <h5 data-field-id="hit-dice" class="hit-dice">1D8</h5>
+            </div>
+
+
+            <div class="death-saves">
+            <div class="death-saves__successes">
+                <p>Успешно</p>
+                    <input type="checkbox">
+                    <input type="checkbox">
+                    <input type="checkbox">
+            </div>
+            <div class="death-saves__failed">
+                <p>Провалено</p>
+                    <input type="checkbox">
+                    <input type="checkbox">
+                    <input type="checkbox">
+            </div>
+            <h3>Спасброски смерти</h3>
+            </div>
+
+            <div class="attacks-spells">
+            <div class="attacks-spells__header">
+                <h3>Название</h3>
+                <h3>Бонус</h3>
+                <h3>Урон/Тип</h3>
+            </div>
+            <div class="attack-entry">
+                <input type="text" placeholder="Название">
+                <input type="text" placeholder="Бонус">
+                <input type="text" placeholder="Урон/Тип">
+            </div>
+            <div class="attack-entry">
+                <input type="text" placeholder="Название">
+                <input type="text" placeholder="Бонус">
+                <input type="text" placeholder="Урон/Тип">
+            </div>
+            </div>
+
+            <div class="equipment-div">
+            <h3>Снаряжение</h3>
+            <textarea data-field-id="equipment-text"></textarea>
+            </div>
+        </section>
+
+        <!-- Right column -->
+        <section class="right-column">
+            <div class="personality-traits">
+            <div class="personality textarea-container">
+                <h3>Черты характера</h3>
+                <textarea data-field-id="personality"></textarea>
+                
+            </div>
+            <div class="ideals textarea-container">
+                <h3>Идеалы</h3>
+                <textarea data-field-id="ideals"></textarea>
+                
+            </div>
+            <div class="bonds textarea-container">
+                <h3>Привязанности</h3>
+                <textarea data-field-id="bonds"></textarea>
+                
+            </div>
+            <div class="flaws textarea-container">
+                <h3>Недостатки</h3>
+                <textarea data-field-id="flaws"></textarea>
+                
+            </div>
+            </div>
+            
+            <textarea data-field-id="features-traits"></textarea>
+            <h3>Фишки и особенности</h3>
+            
+        </section>
+
+        </div> <!-- /.list-wrapper -->
+        <p style="font-size: small; margin:0 auto; text-align: center; max-width: 95ch;"> This work includes material taken from the System Reference Document 5.1 © 2016 by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The System Reference Document 5.1 is licensed under the terms of the Creative Commons Attribution 4.0 International License.</p>
+
+    </section> 
+
+        <script src="js/tabs.js"></script>
+        <div class="tabs">
+            <input type="radio" id="character-creation-radio" name="tab-switch" checked value="character-creation">
+            <label for="character-creation-radio">Создание персонажа</label>
+            
+            <input type="radio" id="tab2-radio" name="tab-switch" value="overview">
+            <label for="tab2-radio">Итоговый лист</label>
+        </div>
+
+        
+    <footer>
+        <div class="footer-container">
+            <div class="footer-social-media">
+                <a href="https://github.com/KnightlyWorks" class="social-icon" aria-label="github" target="_blank" rel="noopener noreferrer">
+                    <span class="icon icon--github"></span>
+                </a>
+                </div>  
+
+                <div class="footer-info">
+                    <p>Dungeons & Dragons materials are © Wizards of the Coast LLC.</p>
+                    <p>This generator is an unofficial, non-commercial fan project. It is not affiliated with, endorsed, or sponsored by Wizards of the Coast.</p>
+    
+                </div>
+        </div>
+    </footer>
+
+    <script type=" module" src="js/Character-sheet-populate.js" defer></script>
+  </body>
+</html> 
+
